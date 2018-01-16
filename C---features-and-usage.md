@@ -18,14 +18,14 @@ not a big deal. alternatively, use helper function
 * [inline variable](https://github.com/AnthonyCalandra/modern-cpp-features#inline-variables)
 inline variable can't be in block scope, thus must be global. this might be useful to make related static variables be located together. alternative: __attribute__ ((section ("section name")) 
 
-* [structured binding] (https://github.com/AnthonyCalandra/modern-cpp-features#structured-bindings)
+* [structured binding](https://github.com/AnthonyCalandra/modern-cpp-features#structured-bindings)
 more readable way to return multiple variables from function: auto [x,y] = position();
 alternative: int x,y; std::tie(x,y) = position(); //have to define types, and default construct before std::tie() call
 
 * [initialization for if/switch block](https://github.com/AnthonyCalandra/modern-cpp-features#selection-statements-with-initializer)
 not a big deal. currently you have to define explicit scope. but new syntax looks ugly
 
-* [constexpr if] (https://github.com/AnthonyCalandra/modern-cpp-features#constexpr-if)
+* [constexpr if](https://github.com/AnthonyCalandra/modern-cpp-features#constexpr-if)
 **extremely useful!** avoid the ugly enable_if and all other tricks for specializing template functions ! only the "true" branch of statements need to be well formed. the discarded branch can call to none-existing functions. e.g.
 ```c++
 if constexpr ( true ) {
@@ -48,8 +48,12 @@ allows "partial" capture. e.g. [name = emp.name] //avoid capture the whole emp o
 this also allows capture by move. e.g. [ o2 = std::move(o1)] //o1 be moved into o2
 * [auto return type](https://github.com/AnthonyCalandra/modern-cpp-features#return-type-deduction)
 allow simpler lambda impl if it needs to call other lambda/template functions. alternatively, use decltype to declare return types
-* [decltype(auto)] (https://github.com/AnthonyCalandra/modern-cpp-features#decltypeauto)
+* [decltype(auto)](https://github.com/AnthonyCalandra/modern-cpp-features#decltypeauto)
 keep the reference and const-ness of auto deduced return type
+* [relaxed constexpr function](https://github.com/AnthonyCalandra/modern-cpp-features#relaxing-constraints-on-constexpr-functions)
+it can use almost whatever is known to the compiler at compile time
+* [variable template](https://github.com/AnthonyCalandra/modern-cpp-features#variable-templates)
+slightly simpler to use than wrapping type in a struct
 
 
 
