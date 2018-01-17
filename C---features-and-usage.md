@@ -58,10 +58,10 @@ slightly simpler to use than wrapping type in a struct
 ##C++11 features
 * [rvalue](http://thbecker.net/articles/rvalue_references/section_01.html)
 the key to understand rvalue is: 
-  1. lvalue is variable with accessible memory address **or name**, rvalue is everything else
-  2. lvalue can match: T & , T const & , but not T &&
-  3. rvalue can match: T const &, T&&, but not T &
-  4. rvalue reference _T &&_ is rvalue only if it doesn't have a name. i.e. when used as function parameter it's lvalue
+1. lvalue is variable with accessible memory address **or name**, rvalue is everything else
+2. lvalue can match: T & , T const & , but not T &&
+3. rvalue can match: T const &, T&&, but not T &
+4. rvalue reference _T &&_ is rvalue only if it doesn't have a name. i.e. when used as function parameter it's lvalue
 
 
 
